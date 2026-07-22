@@ -1,14 +1,12 @@
 # ✈️ Travel Planner — Copilot CLI Extension
 
-Uma extensão multi-agente para o GitHub Copilot CLI que usa 5 agentes de pesquisa em paralelo para criar planos de viagem completos e detalhados.
+A multi-agent extension for GitHub Copilot CLI that deploys 5 parallel research agents to create comprehensive, well-sourced travel plans.
 
-Inspirado no [ErlebnisW/travel-planner](https://github.com/ErlebnisW/travel-planner) (skill para Claude Code).
-
-## 🏗️ Arquitetura
+## 🏗️ Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│              Travel Planner (Orquestrador)               │
+│              Travel Planner (Orchestrator)               │
 └────────┬──────────┬──────────┬──────────┬──────────┬────┘
          │          │          │          │          │
     ┌────▼───┐ ┌────▼───┐ ┌────▼────┐ ┌──▼───┐ ┌───▼────┐
@@ -17,38 +15,38 @@ Inspirado no [ErlebnisW/travel-planner](https://github.com/ErlebnisW/travel-plan
     └────────┘ └────────┘ └─────────┘ └──────┘ └────────┘
 ```
 
-| Agente | Função |
-|--------|--------|
-| 🏛️ **trip-architect** | Itinerário dia-a-dia, atrações, rotas otimizadas |
-| 🍽️ **food-explorer** | Gastronomia local, restaurantes, mercados |
-| 🚗 **logistics-planner** | Transporte, hotéis, estacionamento, apps |
-| 🛡️ **local-intel** | Segurança, clima, dicas culturais, emergências |
-| 💰 **budget-calculator** | Orçamento detalhado, câmbio, economia |
+| Agent | Role |
+|-------|------|
+| 🏛️ **trip-architect** | Day-by-day itinerary, attractions, optimized routes |
+| 🍽️ **food-explorer** | Local cuisine, restaurants, food markets |
+| 🚗 **logistics-planner** | Transportation, hotels, parking, useful apps |
+| 🛡️ **local-intel** | Safety, weather, cultural tips, emergencies |
+| 💰 **budget-calculator** | Detailed budget, currency tips, savings |
 
-## 🚀 Instalação
+## 🚀 Installation
 
-### Copilot CLI (extensão de usuário)
+### Copilot CLI (user extension)
 
 ```bash
-# Copie a extensão para o diretório de extensões do Copilot
+# Copy the extension to Copilot's extensions directory
 mkdir -p ~/.copilot/extensions/travel-planner
 cp extension/extension.mjs ~/.copilot/extensions/travel-planner/
 ```
 
-No Windows:
+On Windows:
 ```powershell
 mkdir "$env:USERPROFILE\.copilot\extensions\travel-planner" -Force
 copy extension\extension.mjs "$env:USERPROFILE\.copilot\extensions\travel-planner\"
 ```
 
-Reinicie o Copilot CLI ou use `/clear` para recarregar extensões.
+Restart Copilot CLI or use `/clear` to reload extensions.
 
-## 📖 Como Usar
+## 📖 Usage
 
-Basta pedir ao Copilot para planejar uma viagem:
+Simply ask Copilot to plan a trip:
 
 ```
-"Planeja uma viagem de 5 dias para Lisboa em outubro"
+"Plan a 5-day trip to Lisbon in October"
 ```
 
 ```
@@ -56,47 +54,56 @@ Basta pedir ao Copilot para planejar uma viagem:
 ```
 
 ```
-"Quero ir de São Paulo para o Rio de carro, 3 dias, família com crianças"
+"I want to drive from LA to Vegas, 3 days, family with kids"
 ```
 
-A extensão vai:
-1. Identificar destino, duração, mês e preferências
-2. Lançar 5 agentes de pesquisa em paralelo
-3. Cada agente pesquisa na web em tempo real
-4. Compilar resultados em arquivos markdown organizados
+The extension will:
+1. Extract destination, duration, month, and preferences
+2. Launch 5 research agents in parallel
+3. Each agent searches the web in real-time
+4. Compile results into organized markdown files
 
 ## 📁 Output
 
-O plano é gerado em `TRAVEL/[destino]/`:
+Plans are generated in `TRAVEL/[destination]/`:
 
 ```
-TRAVEL/destino/
-├── README.md              # Visão geral + checklist
-├── itinerary.md           # Roteiro dia-a-dia
-├── food_guide.md          # Guia gastronômico
-├── hotels.md              # Hotéis recomendados
-├── transportation.md      # Rotas, combustível, pedágios
-├── safety_and_tips.md     # Segurança e dicas
-├── budget.md              # Orçamento detalhado
-└── quick_reference.md     # Resumo para o celular
+TRAVEL/destination/
+├── README.md              # Overview + checklist
+├── itinerary.md           # Day-by-day schedule
+├── food_guide.md          # Food & restaurant guide
+├── hotels.md              # Hotel recommendations
+├── transportation.md      # Routes, gas, tolls
+├── safety_and_tips.md     # Safety and tips
+├── budget.md              # Detailed budget
+└── quick_reference.md     # Quick reference card
 ```
 
-## 📋 Exemplo: Road Trip FL → KY
+## 📋 Example: FL → KY Road Trip
 
-Veja um exemplo completo em [`examples/florida-kentucky-road-trip/`](examples/florida-kentucky-road-trip/) — uma road trip de 4 dias de Winter Garden, FL até o Ark Encounter em Kentucky, com parada no Buc-ee's e Rocky Top Mountain Coaster.
+See a complete example in [`examples/florida-kentucky-road-trip/`](examples/florida-kentucky-road-trip/) — a 4-day road trip from Winter Garden, FL to the Ark Encounter in Kentucky, with stops at Buc-ee's and Rocky Top Mountain Coaster.
 
-## 🛠️ Parâmetros
+## 🛠️ Parameters
 
-| Parâmetro | Obrigatório | Descrição |
-|-----------|:-----------:|-----------|
-| `destination` | ✅ | Destino (cidade ou região) |
-| `duration` | ✅ | Número de dias |
-| `month` | ✅ | Mês ou estação |
-| `preferences` | ❌ | Interesses, estilo, restrições |
+| Parameter | Required | Description |
+|-----------|:--------:|-------------|
+| `destination` | ✅ | Destination (city or region) |
+| `duration` | ✅ | Number of days |
+| `month` | ✅ | Month or season |
+| `preferences` | ❌ | Interests, travel style, restrictions |
 | `budget` | ❌ | budget / moderate / luxury |
-| `group` | ❌ | solo, casal, família, amigos |
-| `language` | ❌ | Idioma do output (default: Português BR) |
+| `group` | ❌ | solo, couple, family, friends |
+| `language` | ❌ | Output language (default: Portuguese BR) |
 
-## 📄 Licença
+## 🔧 How It Works
+
+1. The `plan_trip` tool is registered as a Copilot CLI extension
+2. When triggered, it generates orchestration instructions
+3. The Copilot agent launches 5 background `task` agents in parallel
+4. Each agent uses `web_search` to find up-to-date information
+5. Results are synthesized into structured markdown files
+
+## 📄 License
 
 MIT
+
